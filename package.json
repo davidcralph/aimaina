@@ -1,7 +1,9 @@
 {
     "dependencies": {
+        "@discordjs/opus": "^0.1.0",
         "dayjs": "1.8.24",
         "discord.js": "12.2.0",
+        "harusame": "^1.0.1",
         "node-fetch": "2.6.0"
     },
     "optionalDependencies": {

@@ -27,6 +27,5 @@ exports.run = async (client, msg, args) => {
     return msg.channel.send("```" + err + "```");
   }
   
-  if (res.length > 1500) return msg.channel.send(await postHaste(client, res));
   msg.channel.send("```" + res + "```");
 }

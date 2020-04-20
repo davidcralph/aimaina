@@ -1,0 +1,33 @@
+const yt = require('ytdl-core');
+const ytsr = require('ytsr');
+
+exports.run = async (client, msg, args) => {
+    if (!msg.guild.music) msg.guild.music = {
+        songs: [],
+        'nowPlaying': ''        
+    }
+
+    if (msg.guild.music.songs.length > 0) {
+        msg.guild.music.songs.push(args.slice(0).join(" "));
+        return msg.channel.send('Queued!');
+    }
+
+    const channel = await msg.member.voice.channel.join();
+
+    let dispatcher = channel.play(yt(args.slice(0).join(" "), { audioonly: true }));
+    msg.guild.music.songs.push(args.slice(0).join(" "));
+    msg.guild.music.connectionObject = dispatcher;
+
+    dispatcher.on('finish', () => {
+        if (!msg.guild.music.songs) {
+            msg.guild.music = null;
+            return channel.leave();
+        }
+        else {
+            if (msg.guild.music.songs.length >= 1) msg.guild.music.songs.shift();
+            else msg.guild.music.songs = [];
+            dispatcher = channel.play(yt(msg.guild.music.songs[0], { audioonly: true }));
+            msg.guild.music.connectionObject = dispatcher;
+        }
+    });
+};

@@ -1,5 +1,6 @@
 const { readdir, readdirSync } = require('fs');
 const { Client, Collection } = require('discord.js');
+const sqlite = require('better-sqlite3');
 
 const client = new Client({
   disableEveryone: true,
@@ -18,6 +19,7 @@ readdir('./events/', (err, files) => {
 
 client.config = require('./config.json');
 client.commands = new Collection();
+client.db = sqlite('bot.db');
 
 const categories = readdirSync('./commands');
 categories.forEach(category => {
