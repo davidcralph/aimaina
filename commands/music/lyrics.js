@@ -1,0 +1,31 @@
+const fetch = require('node-fetch');
+
+exports.run = async (client, msg, args) => {
+  let data = await fetch(`https://api.ksoft.si/lyrics/search?q=${args.slice(0).join(" ")}&limit=1`, {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': client.config.tokens.ksoft
+      }
+    })
+    .then(res => res.json());
+
+  msg.channel.send({
+    "embed": {
+      "author": {
+        name: 'Lyrics',
+        icon_url: 'https://cdn.discordapp.com/emojis/564363881942876166.png'
+      },
+      "title": `${data.data[0].artist} - ${data.data[0].name}`,
+      "color": 2202550,
+      "thumbnail": {
+        "url": data.data[0].album_art
+      },
+      "description": data.data[0].lyrics,
+      "footer": {
+        "icon_url": "https://cdn.ksoft.si/images/Logo1024%20-%20W.png",
+        "text": `Lyrics provided by KSoft.Si | © ${data.data[0].artist} ${data.data[0].album_year}`
+      }
+    }
+  });
+};

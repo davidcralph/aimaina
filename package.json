@@ -1,0 +1,12 @@
+{
+    "dependencies": {
+        "dayjs": "1.8.24",
+        "discord.js": "12.2.0",
+        "node-fetch": "2.6.0"
+    },
+    "optionalDependencies": {
+        "bufferutil": "4.0.1",
+        "libsodium-wrappers": "0.7.6",
+        "utf-8-validate": "5.0.2"
+    }
+}
