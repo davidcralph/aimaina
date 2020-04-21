@@ -25,10 +25,10 @@ module.exports = {
     try {
       res = eval(args.join(' '));
     } catch (err) {
-      if (err.length > 1500) return msg.channel.send(await postHaste(client, err));
       return msg.channel.send("```" + err + "```");
     }
 
+    if (res.length > 1500) return msg.channel.send(await postHaste(client, res));
     msg.channel.send("```" + res + "```");
   }
 }

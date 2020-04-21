@@ -4,7 +4,7 @@ const listen = new Harusame({
     interval: 5000 
 });
 const polka = require('polka');
-const app = polka().listen(8080);
+const app = polka().listen(3456);
 
 app.get('/song', (req, res) => {
     res.end(JSON.stringify(listen.song));

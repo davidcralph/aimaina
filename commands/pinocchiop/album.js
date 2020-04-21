@@ -3,7 +3,12 @@ module.exports = {
   'category': 'PinocchioP',
   'description': 'Get information about a PinocchioP album',
   async execute(client, msg, args) {
-    const album = require(`../../dep/pinocchiopAlbums/${args.slice(0).join(" ")}.json`);
+    let album;
+    try {
+      album = require(`../../dep/pinocchiopAlbums/${args.slice(0).join(" ")}.json`);
+    } catch (e) {
+      return msg.channel.send('Hmm, can\'t find that album...');
+    }
     msg.channel.send({
         "embed": {
           "author": {

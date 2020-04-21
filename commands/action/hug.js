@@ -9,7 +9,7 @@ module.exports = {
   'category': 'Action',
   'description': 'Hug someone yay',
   async execute(client, msg, args) {
-    if (!msg.mentions.users.first()) return msg.channel.send(":x: Error: `You need to mention a user!`");
+    if (!msg.mentions.users.first() || msg.mentions.users.first().id === msg.author.id) return msg.channel.send("Mention another user, eh?");
 
     const img = await fetch('https://api.weeb.sh/images/random?type=hug&nsfw=false&filetype=gif', {
         method: 'GET',
