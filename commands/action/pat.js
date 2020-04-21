@@ -5,29 +5,34 @@
 \*----------------------------------------*/
 const fetch = require('node-fetch');
 
-exports.run = async (client, msg, args) => {
-  if (!msg.mentions.users.first()) return msg.channel.send(":x: Error: `You need to mention a user!`");
+module.exports = {
+  'name': 'Pat',
+  'category': 'Action',
+  'description': 'Pat someone uwu',
+  async execute(client, msg, args) {
+    if (!msg.mentions.users.first()) return msg.channel.send(":x: Error: `You need to mention a user!`");
 
-  const img = await fetch('https://api.weeb.sh/images/random?type=pat&nsfw=false&filetype=gif', {
-      method: 'GET',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': client.config.tokens.weeb
-      }
-    })
-    .then(res => res.json())
-    .then(body => body.url);
+    const img = await fetch('https://api.weeb.sh/images/random?type=pat&nsfw=false&filetype=gif', {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': client.config.tokens.weeb
+        }
+      })
+      .then(res => res.json())
+      .then(body => body.url);
 
-  msg.channel.send({
-    "embed": {
-      "title": `${msg.author.username} just patted ${msg.mentions.users.first().username} uwu`,
-      "color": 2202550,
-      "image": {
-        "url": img
-      },
-      "footer": {
-        "text": "Image provided by weeb.sh"
+    msg.channel.send({
+      "embed": {
+        "title": `${msg.author.username} just patted ${msg.mentions.users.first().username} uwu`,
+        "color": 2202550,
+        "image": {
+          "url": img
+        },
+        "footer": {
+          "text": "Image provided by weeb.sh"
+        }
       }
-    }
-  });
+    });
+  }
 };

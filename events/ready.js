@@ -14,5 +14,6 @@ module.exports = (client) => {
         'Matsuri hey come on HA HA',
         'Apple dot com (not an Apple ad)'
     ];
+    client.user.setActivity(status[Math.floor(Math.random() * status.length)]);
     setInterval(() => client.user.setActivity(status[Math.floor(Math.random() * status.length)]), 120000);
 };

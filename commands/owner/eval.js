@@ -14,18 +14,21 @@ const postHaste = async (client, input) => {
   return `${client.config.hasteurl}/${res.key}`;
 }
 
-exports.run = async (client, msg, args) => {
-  if (msg.author.id != client.config.ownerid) return;
+module.exports = {
+  'name': 'Eval',
+  'category': 'Owner',
+  'description': 'Fucks up the bot and sends its token',
+  'ownerOnly': true,
+  async execute(client, msg, args) {
+    let res;
 
-  let res;
-  if (msg.content.includes("token")) return msg.channel.send(":x: haha no");
+    try {
+      res = eval(args.join(' '));
+    } catch (err) {
+      if (err.length > 1500) return msg.channel.send(await postHaste(client, err));
+      return msg.channel.send("```" + err + "```");
+    }
 
-  try {
-    res = eval(args.join(" "));
-  } catch (err) {
-    if (err.length > 1500) return msg.channel.send(await postHaste(client, err));
-    return msg.channel.send("```" + err + "```");
+    msg.channel.send("```" + res + "```");
   }
-  
-  msg.channel.send("```" + res + "```");
 }

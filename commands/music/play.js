@@ -1,5 +1,6 @@
 const yt = require('ytdl-core');
-const ytsr = require('ytsr');
+//const ytsr = require('ytsr');
+//const validator = require('validator');
 
 exports.run = async (client, msg, args) => {
     if (!msg.guild.music) msg.guild.music = {
@@ -8,12 +9,17 @@ exports.run = async (client, msg, args) => {
     }
 
     if (msg.guild.music.songs.length > 0) {
+        //if (validator.isURL(args.slice(0).join(" "))) msg.guild.music.songs.push(args.slice(0).join(" "));
         msg.guild.music.songs.push(args.slice(0).join(" "));
         return msg.channel.send('Queued!');
     }
 
     const channel = await msg.member.voice.channel.join();
-
+    //const search = await ytsr(args.slice(0).join(" "), {
+      //  safeSearch: true,
+      //  limit: 10
+    //});
+    //msg.channel.send
     let dispatcher = channel.play(yt(args.slice(0).join(" "), { audioonly: true }));
     msg.guild.music.songs.push(args.slice(0).join(" "));
     msg.guild.music.connectionObject = dispatcher;
