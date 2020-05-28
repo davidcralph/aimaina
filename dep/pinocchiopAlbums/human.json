@@ -1,0 +1,30 @@
+{
+    "name": "Human",
+    "description": "Has 2 CDs (the latter only available in the limited edition?). First CD is sung by Hatsune Miku, while the second is sung by PinocchioP himself.",
+    "tracklist": [
+        "(CD 1)",
+        "1. ニッポンの夜明け (Nippon no Yoake / The Dawn of Japan)",
+        "2. 動物のすべて (Doubutsu no Subete / Everything About Animals)",
+        "3. 頓珍漢の宴 (Tonchinkan no En / Feast of Absurdity)",
+        "4. Cryptid",
+        "5. デラシネ (Deracine)",
+        "6. 祭りだヘイカモン (Matsuri da Hey Come On / It's a Festival, Hey, C'mon)",
+        "7. 羊たちの沈黙 (Hitsujitachi no Chinmoku / The Silence of the Lambs)",
+        "8. China Girl",
+        "9. 空想しょうもない日々 (Kuusou Shoumonai Hibi / Crappy Fantasy Days)", 
+        "10. ウソラセラ (Usora Sera)",
+        "11. すきなことだけでいいです (Sukina Koto Dake de ii Desu / All I Need are Things I Like)",
+        "12. きみも悪い人でよかった (Kimi mo Warui Hito de Yokatta / I'm Glad You're Evil Too)",
+        "13. Sayonara Human",
+        "(CD 2)",
+        "1. 1year",
+        "2. はじめまして地球人さん -HUMAN ver.- (Hajimemashite Chikyuujin-san -HUMAN ver.- / Nice To Meet You, Mr. Earthling -HUMAN ver.-)",
+        "3. からっぽのまにまに -HUMAN ver.- (Karappo no Manimani -HUMAN ver.- / At The Mercy of Emptiness -HUMAN ver.-)",
+        "4. 前夜祭のデルトロ (Zenyasai no Deru Toro / Del Toros Eve)",
+        "5. 腐れ外道とチョコレゐト -HUMAN ver.- (Rotten Heresy and Chocolate -HUMAN ver.-)",
+        "6. ありふれたせかいせいふく -HUMAN ver.- (Arifureta Sekai Seifuku -HUMAN ver.- / Common World Domination -HUMAN ver.-)",
+        "7. hanauta"
+    ],
+    "release": "November 23, 2016",
+    "icon": "https://vignette.wikia.nocookie.net/vocaloid/images/0/07/Human.jpg/revision/latest/scale-to-width-down/200?cb=20170706215339"
+}
