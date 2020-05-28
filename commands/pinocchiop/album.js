@@ -26,11 +26,16 @@ module.exports = {
                   "name": "Release Date",
                   "value": album.release,
                   "inline": true
+              },
+              {
+                "name": "Label",
+                "value": album.label ? album.label : 'Independent',
+                "inline": true
               }
           ],
           "footer": {
             "icon_url": "https://cdn.discordapp.com/emojis/603234855807090688.png",
-            "text": `Information sourced from Vocaloid Wikia and Booth`
+            "text": `Information sourced from Vocaloid Wikia, Booth, VocaDB and Spotify`
           }
         }
       });

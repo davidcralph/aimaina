@@ -5,6 +5,7 @@ module.exports = {
 	usage: '[command name]',
 	cooldown: 5,
 	execute(client, msg, args) {
+		return;
 		const data = [];
 		const { commands } = client;
 
