@@ -14,7 +14,7 @@ module.exports = {
       })
       .then(res => res.json());
 
-    if (data.data[0].lyrics.length > 2000) return msg.channel.send(data.data[0].url)
+    if (data.data[0].lyrics.length > 2000) return msg.channel.send(data.data[0].url);
     msg.channel.send({
       "embed": {
         "author": {

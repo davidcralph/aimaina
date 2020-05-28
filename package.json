@@ -1,6 +1,7 @@
 {
     "dependencies": {
         "@discordjs/opus": "^0.1.0",
+        "better-sqlite3": "^5.4.3",
         "dayjs": "1.8.24",
         "discord.js": "12.2.0",
         "harusame": "^1.0.1",
