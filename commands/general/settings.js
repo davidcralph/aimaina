@@ -20,7 +20,8 @@ module.exports = {
             }
 
             case 'welcomemessage': {
-                client.db.prepare(`UPDATE guilds SET welcomeMessage="${args[1]}" WHERE id="${msg.guild.id}";`).run();
+                client.db.prepare(`UPDATE guilds SET welcomeMessage="${args.slice(1).join(' ')}" WHERE id="${msg.guild.id}";`).run();
+                msg.channel.send(`Welcome message is now ${args.slice(1).join(' ')}`);
                 break;
             }
 

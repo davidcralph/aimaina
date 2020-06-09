@@ -6,7 +6,7 @@ module.exports = (client, msg) => {
     const args = msg.content.slice(prefix.length).trim().split(/ +/g);
     const cmd = client.commands.get(args.shift().toLowerCase());
     if (!cmd) return;
-    if (cmd.ownerOnly && msg.author.id != client.config.ownerid) return;
+    if (cmd.ownerOnly && !client.config.owners.includes(msg.author.id)) return;
     try { cmd.execute(client, msg, args);
     } catch (err) { msg.channel.send("```" + err + "```"); }
 };

@@ -5,41 +5,58 @@ module.exports = {
 	usage: '[command name]',
 	cooldown: 5,
 	execute(client, msg, args) {
-		return;
-		const data = [];
-		const { commands } = client;
+		if (!args[0]) {
+			const commands = client.commands.filter(x => !x.ownerOnly);
+			const categories = {};
 
-		if (!args.length) {
-			data.push('Here\'s a list of all my commands:');
-			data.push(commands.map(command => command.name).join('\n'));
-			data.push(`\nYou can send \`help [command name]\` to get info on a specific command!`);
+			for (const command of commands.values()) {
+				if (!Object.keys(categories).includes(command.category)) categories[command.category] = [];
+				categories[command.category].push(command);
+			}
 
-			return msg.author.send(data, { split: true })
-				.then(() => {
-					if (msg.channel.type === 'dm') return;
-					msg.reply('I\'ve sent you a DM with all my commands!');
-				})
-				.catch(error => {
-					console.error(`Could not send help DM to ${msg.author.tag}.\n`, error);
-					msg.reply('it seems like I can\'t DM you!');
+			const embed = {
+				title: 'Aimaina | Commands List',
+				description: [
+					`To view documentation of a command, use \`ai help <name>\``,
+					`There are currently ${client.commands.size} commands avaliable`
+				].join('\n'),
+				fields: []
+			};
+
+			for (const cat of Object.keys(categories)) {
+				embed.fields.push({
+					name: `${cat} [${categories[cat].length}]`,
+					value: categories[cat].map(x => `\`${x.name}\``).join(', ')
 				});
+			}
+
+			return msg.channel.send({ embed });
+		} else {
+			const name = args[0];
+			const cmd = client.commands.filter(x => x.name === name);
+
+			if (!cmd.size) return msg.channel.send(`Command "${name}" doesn't exist`);
+			else {
+				const meta = cmd.get(name); // d.js sucks ass bro holy shit
+				msg.channel.send({
+					embed: {
+						title: `[ Command ${meta.name} ]`,
+						description: meta.description,
+						fields: [
+							{
+								name: 'Category',
+								value: meta.category,
+								inline: true
+							},
+							{
+								name: `Alias${meta.aliases.length ? 'es' : ''}`,
+								value: meta.aliases.join(', ') || 'None',
+								inline: true
+							}
+						]
+					}
+				});
+			}
 		}
-
-		const name = args[0].toLowerCase();
-		const command = commands.get(name) || commands.find(c => c.aliases && c.aliases.includes(name));
-
-		if (!command) {
-			return msg.reply('that\'s not a valid command!');
-		}
-
-		data.push(`**Name:** ${command.name}`);
-
-		if (command.aliases) data.push(`**Aliases:** ${command.aliases.join(', ')}`);
-		if (command.description) data.push(`**Description:** ${command.description}`);
-		if (command.usage) data.push(`**Usage:** ${prefix}${command.name} ${command.usage}`);
-
-		data.push(`**Cooldown:** ${command.cooldown || 3} second(s)`);
-
-		msg.channel.send(data, { split: true });
-	},
+	}
 };

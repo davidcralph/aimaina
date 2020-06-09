@@ -1,4 +1,5 @@
 const fetch = require('node-fetch');
+const { inspect } = require('util');
 
 const postHaste = async (client, input) => {
   const options = {
@@ -24,11 +25,17 @@ module.exports = {
 
     try {
       res = eval(args.join(' '));
+
+      if (res instanceof Promise) res = await res;
+      if (res instanceof Object) res = inspect(res, {
+        depth: +!inspect(res, { depth: 1 }),
+        showHidden: false,
+      });
     } catch (err) {
-      return msg.channel.send("```" + err + "```");
+      return msg.channel.send("```js\n" + err + "```");
     }
 
     if (res.length > 1500) return msg.channel.send(await postHaste(client, res));
-    msg.channel.send("```" + res + "```");
+    msg.channel.send("```js\n" + res + "```");
   }
 }
