@@ -1,5 +1,5 @@
 module.exports = {
-  'name': 'Album',
+  'name': 'album',
   'category': 'PinocchioP',
   'description': 'Get information about a PinocchioP album',
   async execute(client, msg, args) {

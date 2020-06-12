@@ -5,7 +5,7 @@
 \*----------------------------------------*/
 
 module.exports = {
-    'name': 'Avatar',
+    'name': 'avatar',
     'category': 'Utility',
     'description': 'Get your avatar or someone else\'s',
     async execute(client, msg, args) {

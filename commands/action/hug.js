@@ -5,7 +5,7 @@
 const fetch = require('node-fetch');
 
 module.exports = {
-  'name': 'Hug',
+  'name': 'hug',
   'category': 'Action',
   'description': 'Hug someone yay',
   async execute(client, msg, args) {

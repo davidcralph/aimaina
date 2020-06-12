@@ -1,7 +1,7 @@
 const fetch = require('node-fetch');
 
 module.exports = {
-    'name': 'Listen.moe Now Playing',
+    'name': 'moeplaying',
     'category': 'Music',
     'description': 'Get the currently playing LISTEN.moe song',
     async execute(client, msg, args) {

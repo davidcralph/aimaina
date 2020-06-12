@@ -7,7 +7,7 @@
 const dayjs = require('dayjs');
 
 module.exports = {
-    'name': 'Server Info',
+    'name': 'serverinfo',
     'category': 'Utility',
     'description': 'Get information about the server you are in',
     async execute(client, msg, args) {

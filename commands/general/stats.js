@@ -2,7 +2,7 @@ const { version } = require('discord.js');
 const ms = require('pretty-ms');
 
 module.exports = {
-  'name': 'Stats',
+  'name': 'stats',
   'category': 'General',
   'description': 'Check to see if we have the facilities bigman',
   async execute(client, msg, args) {

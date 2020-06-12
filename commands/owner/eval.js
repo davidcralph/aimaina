@@ -16,7 +16,7 @@ const postHaste = async (client, input) => {
 }
 
 module.exports = {
-  'name': 'Eval',
+  'name': 'eval',
   'category': 'Owner',
   'description': 'Fucks up the bot and sends its token',
   'ownerOnly': true,

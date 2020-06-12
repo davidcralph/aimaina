@@ -1,7 +1,7 @@
 const fetch = require('node-fetch');
 
 module.exports = {
-  'name': 'Lyrics',
+  'name': 'lyrics',
   'category': 'Music',
   'description': 'Get lyrics for a song',
   async execute(client, msg, args) {

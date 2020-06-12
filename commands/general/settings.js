@@ -1,5 +1,5 @@
 module.exports = {
-    'name': 'Settings',
+    'name': 'settings',
     'category': 'General',
     'description': 'why does botum not work',
     async execute(client, msg, args) {

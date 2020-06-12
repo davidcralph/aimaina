@@ -1,5 +1,5 @@
 module.exports = {
-    'name': 'Reload',
+    'name': 'reload',
     'category': 'Owner',
     'description': 'Make commands good',
     'ownerOnly': true,

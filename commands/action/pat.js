@@ -6,7 +6,7 @@
 const fetch = require('node-fetch');
 
 module.exports = {
-  'name': 'Pat',
+  'name': 'pat',
   'category': 'Action',
   'description': 'Pat someone uwu',
   async execute(client, msg, args) {

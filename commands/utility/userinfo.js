@@ -8,14 +8,14 @@ const dayjs = require('dayjs');
 const fetch = require('node-fetch');
 
 module.exports = {
-    'name': 'User Info',
+    'name': 'userinfo',
     'category': 'Utility',
     'description': 'Get information about yourself or another user',
     async execute(client, msg, args) {
         let user = msg.mentions.users.first();
         if (!user) user = msg.author;
 
-        let data = await fetch(`https://api.ksoft.si/lyrics/search?user=${user.id}&limit=1`, {
+        const bandata = await fetch(`https://api.ksoft.si/lyrics/search?user=${user.id}&limit=1`, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -23,6 +23,12 @@ module.exports = {
                 }
             })
             .then(res => res.json());
+
+        const discordbio = await fetch(`https://api.discord.bio/v1/user/details/${user.id}`)
+            .then(res => res.json())
+            .then(body => body.payload.user.details);
+
+        const genders = ['Male', 'Female', 'Nonbinary', 'Undisclosed']; // https://github.com/Ser-Ames/discord-bio
 
         msg.channel.send({
             "embed": {
@@ -35,14 +41,29 @@ module.exports = {
                     "url": user.avatarURL()
                 },
                 "fields": [{
-                        "name": "Username",
-                        "value": user.username,
+                        "name": "Biography",
+                        "value": discordbio.description ? discordbio.description : 'Undisclosed',
+                        "inline": false
+                    },
+                    {
+                        "name": "Location",
+                        "value": discordbio.location ? discordbio.location : 'Undisclosed',
                         "inline": true
                     },
                     {
-                        "name": "Discriminator",
-                        "value": user.discriminator,
-                        "inlue": true
+                        "name": "Email",
+                        "value": discordbio.email ? discordbio.email : 'Undisclosed',
+                        "inline": true
+                    },
+                    {
+                        "name": "Gender",
+                        "value": genders[discordbio.gender],
+                        "inline": true
+                    },
+                    {
+                        "name": "Birthday",
+                        "value": discordbio.birthday ? discordbio.birthday : 'Undisclosed',
+                        "inline": true
                     },
                     {
                         "name": "ID",
@@ -52,11 +73,11 @@ module.exports = {
                     {
                         "name": "Created Account at",
                         "value": dayjs(user.createdAt).format('YYYY[-]MM[-]DD HH[:]mm[:]ss'),
-                        "inline": false
+                        "inline": true
                     },
                     {
                         "name": "KSoft Banned",
-                        "value": data.banned ? 'Yes' : 'No',
+                        "value": bandata.banned ? 'Yes' : 'No',
                         "inline": true
                     }
                 ]

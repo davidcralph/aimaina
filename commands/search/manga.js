@@ -2,7 +2,7 @@ const Kitsu = require('kitsu.js');
 const kitsu = new Kitsu();
 
 module.exports = {
-  'name': 'Manga',
+  'name': 'manga',
   'category': 'Search',
   'description': 'Get information for an manga',
   async execute(client, msg, args) {
@@ -13,7 +13,7 @@ module.exports = {
             name: 'Manga Information',
             icon_url: 'https://cdn.discordapp.com/emojis/564363882009985034.png'
           },
-          "title": `${manga[0].titles.canonical}`,
+          "title": manga[0].titles.canonical,
           "color": 2202550,
           "thumbnail": {
             "url": manga[0].posterImage.large
