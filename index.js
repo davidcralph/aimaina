@@ -21,10 +21,8 @@ const doStuff = async () => { // ASYNC!
   const categories = await readdir('./commands');
   categories.forEach(async category => {
     const commands = await readdir(`./commands/${category}`);
-      commands.forEach(file => {
-        client.commands.set(file.split('.')[0], require(`./commands/${category}/${file}`));
-      });
-    });
+    commands.forEach(file => client.commands.set(file.split('.')[0], require(`./commands/${category}/${file}`)));
+  });
 }
 doStuff();
 
