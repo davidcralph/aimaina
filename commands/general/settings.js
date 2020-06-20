@@ -8,19 +8,19 @@ module.exports = {
                 let channel = args[1];
                 channel = channel.replace('<#', '');
                 channel = channel.replace('>', '');
-                client.db.prepare(`UPDATE guilds SET welcomeChannel="${channel}" WHERE id="${msg.guild.id}";`).run();
+                client.db.prepare('UPDATE guilds SET welcomeChannel=? WHERE id=?;').run(channel, msg.guild.id);
                 msg.channel.send(`Welcome channel is now at ${args[1]}`);
                 break;
             }
 
             case 'welcomerole': {
-                client.db.prepare(`UPDATE guilds SET welcomeRole="'${args[1]}'" WHERE id="${msg.guild.id}";`).run();
+                client.db.prepare('UPDATE guilds SET welcomeRole=? WHERE id=?;').run(args[1], msg.guild.id);
                 msg.channel.send(`Welcome role is now ${args[1]}`);
                 break;
             }
 
             case 'welcomemessage': {
-                client.db.prepare(`UPDATE guilds SET welcomeMessage="${args.slice(1).join(' ')}" WHERE id="${msg.guild.id}";`).run();
+                client.db.prepare('UPDATE guilds SET welcomeMessage=? WHERE id=?;').run(args.slice(1).join(' '), msg.guild.id);
                 msg.channel.send(`Welcome message is now ${args.slice(1).join(' ')}`);
                 break;
             }

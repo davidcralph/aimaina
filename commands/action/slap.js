@@ -11,15 +11,14 @@ module.exports = {
   async execute(client, msg, args) {
     if (!msg.mentions.users.first() || msg.mentions.users.first().id === msg.author.id) return msg.channel.send("Mention another user, eh?");
 
-    const img = await fetch('https://api.weeb.sh/images/random?type=slap&nsfw=false&filetype=gif', {
+     const img = await fetch('https://purrbot.site/api/img/sfw/slap/gif', {
         method: 'GET',
         headers: {
-          'Content-Type': 'application/json',
-          'Authorization': client.config.tokens.weeb
+          'Content-Type': 'application/json'
         }
       })
       .then(res => res.json())
-      .then(body => body.url);
+      .then(body => body.link);
 
     msg.channel.send({
       "embed": {
@@ -29,7 +28,7 @@ module.exports = {
           "url": img
         },
         "footer": {
-          "text": "Image provided by weeb.sh"
+          "text": "Image provided by purrbot.site"
         }
       }
     });
