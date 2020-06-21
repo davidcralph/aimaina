@@ -13,9 +13,9 @@ module.exports = (client, msg) => {
           msg.channel.send(`**${mention.tag}** is AFK: ${data.reason}`);
         }
     }
-    
+
     const prefixMention = new RegExp(`^<@!?${client.user.id}> `);
-    let setPrefix = client.db.prepare('SELECT prefix FROM guilds where id=?;').run(msg.guild.did);
+    let setPrefix = client.db.prepare('SELECT prefix FROM guilds where id=?;').get(msg.guild.did);
     if (!setPrefix) setPrefix = client.config.prefix;
     const prefix = msg.content.match(prefixMention) ? msg.content.match(prefixMention)[0] : setPrefix;
     if (msg.content.indexOf(prefix) !== 0) return;
