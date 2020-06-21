@@ -24,6 +24,8 @@ module.exports = {
 			};
 
 			for (const cat of Object.keys(categories)) {
+				if (!categories.hasOwnProperty(cat)) continue;
+
 				embed.fields.push({
 					name: `${cat} [${categories[cat].length}]`,
 					value: categories[cat].map(x => `\`${x.name}\``).join(', ')
@@ -38,24 +40,28 @@ module.exports = {
 			if (!cmd.size) return msg.channel.send(`Command "${name}" doesn't exist`);
 			else {
 				const meta = cmd.get(name); // d.js sucks ass bro holy shit
-				msg.channel.send({
-					embed: {
-						title: `[ Command ${meta.name} ]`,
-						description: meta.description,
-						fields: [
-							{
-								name: 'Category',
-								value: meta.category,
-								inline: true
-							},
-							{
-								name: `Alias${meta.aliases.length ? 'es' : ''}`,
-								value: meta.aliases.join(', ') || 'None',
-								inline: true
-							}
-						]
-					}
-				});
+				const embed = {
+					title: `[ Command ${meta.name} ]`,
+					description: meta.description,
+					fields: [
+						{
+							name: 'Category',
+							value: meta.category,
+							inline: true
+						}
+					]
+				};
+
+				if (meta.hasOwnProperty('aliases')) {
+					const aliases = meta.aliases;
+					embed.fields.push({
+						name: 'Aliases',
+						value: aliases.join(', '),
+						inline: true
+					});
+				}
+
+				return msg.channel.send({ embed });
 			}
 		}
 	}

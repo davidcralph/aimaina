@@ -1,3 +1,9 @@
+/**
+ * statically type ur code moron
+ * @param {import('discord.js').Client} client fuck
+ * @param {import('discord.js').Message} msg you
+ * @returns fuck discord.js
+ */
 module.exports = (client, msg) => {
     if (msg.author.bot) return;
     if (msg.mentions.users.size) {
@@ -11,9 +17,20 @@ module.exports = (client, msg) => {
     const prefix = msg.content.match(prefixMention) ? msg.content.match(prefixMention)[0] : client.config.prefix;
     if (msg.content.indexOf(prefix) !== 0) return;
     const args = msg.content.slice(prefix.length).trim().split(/ +/g);
-    const cmd = client.commands.get(args.shift().toLowerCase());
-    if (!cmd) return;
-    if (cmd.ownerOnly && !client.config.owners.includes(msg.author.id)) return;
-    try { cmd.execute(client, msg, args);
-    } catch (err) { msg.channel.send("```" + err + "```"); }
+    const name = args.shift();
+    const cmd = client.commands.filter(x => x.name === name || (x.hasOwnProperty('aliases') ? x.aliases : []).includes(name)).array();
+    if (!cmd.length) return;
+
+    const command = cmd[0];
+    if (command.ownerOnly && !client.config.owners.includes(msg.author.id)) return;
+    if (command.permissions !== undefined && Array.isArray(command.permissions) && msg.guild) {
+      const doesntHave = command.permissions.some(x => !msg.member.permissions.has(x));
+      if (doesntHave) {
+        const missing = command.permissions.filter(x => !msg.member.permissions.has(x));
+        return msg.channel.send(`You're missing the following permissions: ${missing.join(', ')}`);
+      }
+    }
+
+    try { command.execute(client, msg, args);
+    } catch (err) { return msg.channel.send("```" + err + "```"); }
 };

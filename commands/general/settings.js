@@ -2,6 +2,8 @@ module.exports = {
     'name': 'settings',
     'category': 'General',
     'description': 'why does botum not work',
+    'permissions': ['MANAGE_GUILD'],
+    'aliases': ['options'], // its aliases u dip shit
     async execute(client, msg, args) {
         switch (args[0]) {
             case 'welcomechannel': {
