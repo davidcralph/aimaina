@@ -1,17 +1,9 @@
-const fetch = require('node-fetch');
-
 module.exports = {
     'name': 'moeplaying',
     'category': 'Music',
     'description': 'Get the currently playing LISTEN.moe song',
     async execute(client, msg, args) {
-        const data = await fetch('http://127.0.0.1:3456/song', {
-                method: 'GET',
-                headers: {
-                    'Content-Type': 'application/json'
-                }
-            })
-            .then(res => res.json());
+        const data = JSON.stringify(listen.song);
 
         switch (args.slice(0).join(" ")) {
             case 'jpop': {

@@ -1,6 +1,7 @@
 const { readdir } = require('fs').promises;
 const { Client, Collection } = require('discord.js');
 const sqlite = require('better-sqlite3');
+const { Harusame } = require('harusame');
 
 const client = new Client({
   disableEveryone: true,
@@ -12,6 +13,10 @@ client.commands = new Collection();
 client.db = sqlite('bot.db');
 client.afk = new Map();
 client.db.pragma('journal_mode = WAL');
+client.listen = new Harusame({ 
+  attempts: 3, 
+  interval: 5000 
+});
 
 const doStuff = async () => { // ASYNC!
   const events = await readdir('./events/');
