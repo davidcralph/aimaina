@@ -79,8 +79,8 @@ module.exports = {
                         "inline": false
                     },
                     {
-                        "name": "**User Count**",
-                        "value": msg.guild.members.cache.size,
+                        "name": "**User Count** (Users, Bots, Total)",
+                        "value": msg.guild.members.cache.filter(member => !member.user.bot).size + ', ' + msg.guild.members.cache.filter(member => member.user.bot).size + ', ' +  msg.guild.members.cache.size,
                         "inline": true
                     }
                 ]

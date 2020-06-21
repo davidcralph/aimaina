@@ -76,6 +76,11 @@ module.exports = {
                         "inline": true
                     },
                     {
+                        "name": "Joined server at",
+                        "value": dayjs(user.joinedTimestamp).format('YYYY[-]MM[-]DD HH[:]mm[:]ss'),
+                        "inlue": true
+                    },
+                    {
                         "name": "KSoft Banned",
                         "value": bandata.banned ? 'Yes' : 'No',
                         "inline": true

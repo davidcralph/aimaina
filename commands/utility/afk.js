@@ -6,16 +6,14 @@ module.exports = {
         let reason = args.join(' ') ? args.join(' ') : 'Currently, I am AFK. I will respond as soon as possible!';
 
         if (!client.afk.get(msg.author.id)) {
-            let construct = {
+            client.afk.set(msg.author.id, {
                 id: msg.author.id,
                 reason: reason
-            };
-
-            client.afk.set(msg.author.id, construct);
+            });
             return msg.channel.send('You are now AFK.');
         } else {
             client.afk.delete(msg.author.id);
-            msg.channel.send('Welcome back');
+            msg.channel.send('You are no longer AFK.');
         }
     }
 }

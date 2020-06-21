@@ -11,6 +11,7 @@ client.config = require('./config.json');
 client.commands = new Collection();
 client.db = sqlite('bot.db');
 client.afk = new Map();
+client.db.pragma('journal_mode = WAL');
 
 const doStuff = async () => { // ASYNC!
   const events = await readdir('./events/');

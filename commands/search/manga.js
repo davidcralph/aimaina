@@ -49,10 +49,15 @@ module.exports = {
                 "name": "Volume Count",
                 "value": manga[0].volumeCount ? manga[0].volumeCount : '?',
                 "inline": true
+            },
+            {
+              "name": "Average User Rating",
+              "value": manga[0].averageRating + '%',
+              "inline": true
             }
           ],
           "footer": {
-            "icon_url": "https://avatars1.githubusercontent.com/u/7648832?s=200&v=4",
+            "icon_url": "https://avatars1.githubusercontent.com/u/7648832",
             "text": `Information provided by Kitsu`
           }
         }

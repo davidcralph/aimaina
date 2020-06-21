@@ -32,7 +32,7 @@ module.exports = {
             },
             {
                 "name": "Age Rating",
-                "value": anime[0].ageRating,
+                "value": anime[0].ageRating + ' - ' + anime[0].ageRatingGuide,
                 "inline": true
             },
             {
@@ -49,10 +49,20 @@ module.exports = {
                 "name": "Episode Length",
                 "value": anime[0].episodeLength,
                 "inline": true
+            },
+            {
+              "name": "Average User Rating",
+              "value": anime[0].averageRating + '%',
+              "inline": true
+            },
+            {
+              "name": "YouTube Trailer",
+              "value": `[Link](https://youtu.be/${anime[0].youtubeVideoId})`,
+              "inline": true
             }
           ],
           "footer": {
-            "icon_url": "https://avatars1.githubusercontent.com/u/7648832?s=200&v=4",
+            "icon_url": "https://avatars1.githubusercontent.com/u/7648832",
             "text": `Information provided by Kitsu`
           }
         }
