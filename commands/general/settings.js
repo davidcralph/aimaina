@@ -27,6 +27,11 @@ module.exports = {
                 break;
             }
 
+            case 'prefix': {
+                client.db.prepare('UPDATE guilds SET prefix=? WHERE id=?;').run(args[1], msg.guild.id);
+                break;
+            }
+
             default: {
                 msg.channel.send('I can\'t change nothing you dumbass');
             }

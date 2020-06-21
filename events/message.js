@@ -6,24 +6,27 @@
  */
 module.exports = (client, msg) => {
     if (msg.author.bot) return;
-    if (msg.mentions.users.size) {
+    if (msg.mentions.users.size) { // AFK
         const mention = msg.mentions.users.first();
         if (mention && client.afk.has(mention.id)) {
           const data = client.afk.get(mention.id);
           msg.channel.send(`**${mention.tag}** is AFK: ${data.reason}`);
         }
     }
+    
     const prefixMention = new RegExp(`^<@!?${client.user.id}> `);
-    const prefix = msg.content.match(prefixMention) ? msg.content.match(prefixMention)[0] : client.config.prefix;
+    let setPrefix = client.db.prepare('SELECT prefix FROM guilds where id=?;').run(msg.guild.did);
+    if (!setPrefix) setPrefix = client.config.prefix;
+    const prefix = msg.content.match(prefixMention) ? msg.content.match(prefixMention)[0] : setPrefix;
     if (msg.content.indexOf(prefix) !== 0) return;
     const args = msg.content.slice(prefix.length).trim().split(/ +/g);
     const name = args.shift();
-    const cmd = client.commands.filter(x => x.name === name || (x.hasOwnProperty('aliases') ? x.aliases : []).includes(name)).array();
+    const cmd = client.commands.filter(x => x.name === name || (x.hasOwnProperty('aliases') ? x.aliases : []).includes(name)).array(); // Aliases
     if (!cmd.length) return;
 
-    const command = cmd[0];
-    if (command.ownerOnly && !client.config.owners.includes(msg.author.id)) return;
-    if (command.permissions !== undefined && Array.isArray(command.permissions) && msg.guild) {
+    const command = cmd[0]; 
+    if (command.ownerOnly && !client.config.owners.includes(msg.author.id)) return; 
+    if (command.permissions !== undefined && Array.isArray(command.permissions) && msg.guild) { // Permissions stuff
       const doesntHave = command.permissions.some(x => !msg.member.permissions.has(x));
       if (doesntHave) {
         const missing = command.permissions.filter(x => !msg.member.permissions.has(x));
