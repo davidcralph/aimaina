@@ -15,8 +15,9 @@ module.exports = (client, msg) => {
     }
 
     const prefixMention = new RegExp(`^<@!?${client.user.id}> `);
-    let setPrefix = client.db.prepare('SELECT prefix FROM guilds where id=?;').get(msg.guild.did);
-    if (!setPrefix) setPrefix = client.config.prefix;
+    const data = client.db.prepare('SELECT prefix FROM guilds where id=?;').get(msg.guild.id);
+    if (!data) setPrefix = client.config.prefix;
+    else setPrefix = data.prefix;
     const prefix = msg.content.match(prefixMention) ? msg.content.match(prefixMention)[0] : setPrefix;
     if (msg.content.indexOf(prefix) !== 0) return;
     const args = msg.content.slice(prefix.length).trim().split(/ +/g);

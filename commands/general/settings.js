@@ -17,7 +17,7 @@ module.exports = {
 
             case 'welcomerole': {
                 client.db.prepare('UPDATE guilds SET welcomeRole=? WHERE id=?;').run(args[1], msg.guild.id);
-                msg.channel.send(`Welcome role is now ${args[1]}`);
+                msg.channel.send(`Welcome role is now <@&${args[1]}>`);
                 break;
             }
 
@@ -27,13 +27,53 @@ module.exports = {
                 break;
             }
 
+            case 'welcome': {
+                if (!args[1] === 'on' || !args[1] === 'off') return msg.channel.send('Must be "on" or "off"!');
+                client.db.prepare('UPDATE guilds SET welcome=? WHERE id=?;').run(args[1], id);
+                msg.channel.send(`Welcome stuff is now ${args[1]}`);
+                break;
+            }
+
             case 'prefix': {
                 client.db.prepare('UPDATE guilds SET prefix=? WHERE id=?;').run(args[1], msg.guild.id);
+                msg.channel.send(`Server prefix is now **${args[1]}** (Reminder: Mentioning me still works)`);
                 break;
             }
 
             default: {
-                msg.channel.send('I can\'t change nothing you dumbass');
+                const settings = client.db.prepare('SELECT * FROM guilds WHERE id=?;').get(msg.guild.id);
+                msg.channel.send({
+                    "embed": {
+                        "title": 'Server Settings',
+                        "color": 2202550,
+                        "fields": [{
+                                "name": "Prefix",
+                                "value": settings.prefix,
+                                "inline": true
+                            },
+                            {
+                                "name": "Welcome",
+                                "value": settings.welcome,
+                                "inline": true
+                            },
+                            {
+                                "name": "Welcome Channel",
+                                "value": settings.welcomeChannel,
+                                "inline": true
+                            },
+                            {
+                                "name": "Welcome Role",
+                                "value": settings.welcomeRole,
+                                "inline": true
+                            },
+                            {
+                                "name": "Welcome Message",
+                                "value": settings.welcomeMessage,
+                                "inline": true
+                            }
+                        ]
+                    }
+                });
             }
         }
     }

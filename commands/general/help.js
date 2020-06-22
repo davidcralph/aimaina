@@ -14,10 +14,14 @@ module.exports = {
 				categories[command.category].push(command);
 			}
 
+			const data = client.db.prepare('SELECT prefix FROM guilds where id=?;').get(msg.guild.id);
+			if (!data) setPrefix = client.config.prefix;
+			else setPrefix = data.prefix;
+
 			const embed = {
-				title: 'Aimaina | Commands List',
+				title: 'Commands List',
 				description: [
-					`To view documentation of a command, use \`ai help <name>\``,
+					`To view documentation of a command, use \`${setPrefix} help <name>\``,
 					`There are currently ${client.commands.size} commands avaliable`
 				].join('\n'),
 				fields: []
