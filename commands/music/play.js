@@ -1,4 +1,4 @@
-const yt = require('ytdl-core-discord');
+//const yt = require('ytdl-core-discord');
 //const ytsr = require('ytsr');
 //const validator = require('validator');
 
@@ -24,7 +24,7 @@ module.exports = {
       //  limit: 10
     //});
     //msg.channel.send*/
-    let dispatcher = channel.play(yt('args.slice(0).join(" ")', { audioonly: true, type: 'opus' }));
+   // let dispatcher = channel.play(yt('args.slice(0).join(" ")', { audioonly: true, type: 'opus' }));
     //msg.guild.music.songs.push(args.slice(0).join(" "));
     //msg.guild.music.connectionObject = dispatcher;
 

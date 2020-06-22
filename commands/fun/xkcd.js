@@ -5,13 +5,14 @@ module.exports = {
   'category': 'Fun',
   'description': 'Comedy',
   async execute(client, msg, args) {
-    let query = args[0] ? `https://xkcd.com/${args[0]}/info.0.json` : "https://xkcd.com/info.0.json";
-    const data = await fetch(query)
+    const data = await fetch(args[0] ? `https://xkcd.com/${args[0]}/info.0.json` : 'https://xkcd.com/info.0.json')
       .then(res => res.json());
 
     msg.channel.send({
       "embed": {
-        "author": "XKCD",
+        "author": {
+          "name": "XKCD"
+        },
         "title": `${data.safe_title} [${data.num}]`,
         "color": 2202550,
         "image": {
