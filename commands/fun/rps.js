@@ -1,5 +1,5 @@
 module.exports = {
-    'name': 'Rock Paper Scissors',
+    'name': 'rps',
     'category': 'Fun',
     'description': 'yes',
     execute(client, msg, args) {

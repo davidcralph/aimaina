@@ -4,7 +4,7 @@
  * @param {import('discord.js').GuildMember} member fuck u
  */
 module.exports = (client, member) => {
-    const server = client.db.prepare(`SELECT welcomerole, welcomemessage, welcomechannel, welcome FROM guilds WHERE id="${member.guild.id}";`).get();
+    const server = client.db.prepare('SELECT welcomerole, welcomemessage, welcomechannel, welcome FROM guilds WHERE id=?;').get(member.guild.id);
     if (server.welcome === 'off') return;
     if (server.welcomeRole != undefined) member.roles.add(server.welcomeRole);
     const channel = client.channels.cache.get(server.welcomeChannel);

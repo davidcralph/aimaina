@@ -1,5 +1,5 @@
 module.exports = {
-    'name': 'Roll',
+    'name': 'roll',
     'category': 'Fun',
     'description': 'Roll the dice!',
     async execute(client, msg, args) {    

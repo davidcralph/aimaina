@@ -1,5 +1,5 @@
 module.exports = {
-  'name': 'Self Destruct',
+  'name': 'selfdestruct',
   'category': 'Fun',
   'description': 'Bruh why',
   async execute(client, msg, args) {

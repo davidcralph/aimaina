@@ -5,13 +5,19 @@ const { Harusame } = require('harusame');
 
 const client = new Client({
   disableEveryone: true,
-  autoReconnect: true
+  autoReconnect: true,
+  ws: { 
+    intents: [
+      'GUILDS', 
+      'GUILD_MESSAGES'
+    ] 
+  }
 });
 
 client.config = require('./config.json');
 client.commands = new Collection();
 client.db = sqlite('bot.db');
-client.afk = new Map();
+client.afk = new Collection();
 client.db.pragma('journal_mode = WAL');
 client.listen = new Harusame({ 
   attempts: 3, 
@@ -31,6 +37,7 @@ const doStuff = async () => { // ASYNC!
     commands.forEach(file => client.commands.set(file.split('.')[0], require(`./commands/${category}/${file}`)));
   });
 }
+
 doStuff();
 
 client.login(client.config.tokens.discord);

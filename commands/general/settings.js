@@ -29,8 +29,30 @@ module.exports = {
 
             case 'welcome': {
                 if (!args[1] === 'on' || !args[1] === 'off') return msg.channel.send('Must be "on" or "off"!');
-                client.db.prepare('UPDATE guilds SET welcome=? WHERE id=?;').run(args[1], id);
+                client.db.prepare('UPDATE guilds SET welcome=? WHERE id=?;').run(args[1], msg.guild.id);
                 msg.channel.send(`Welcome stuff is now ${args[1]}`);
+                break;
+            }
+
+            case 'leavechannel': {
+                let channel = args[1];
+                channel = channel.replace('<#', '');
+                channel = channel.replace('>', '');
+                client.db.prepare('UPDATE guilds SET leaveChannel=? WHERE id=?;').run(channel, msg.guild.id);
+                msg.channel.send(`Leave channel is now at ${args[1]}`);
+                break;
+            }
+
+            case 'leavemessage': {
+                client.db.prepare('UPDATE guilds SET leaveMessage=? WHERE id=?;').run(args.slice(1).join(' '), msg.guild.id);
+                msg.channel.send(`Leave message is now ${args.slice(1).join(' ')}`);
+                break;
+            }
+
+            case 'leave': {
+                if (!args[1] === 'on' || !args[1] === 'off') return msg.channel.send('Must be "on" or "off"!');
+                client.db.prepare('UPDATE guilds SET leave=? WHERE id=?;').run(args[1], msg.guild.id);
+                msg.channel.send(`Leave stuff is now ${args[1]}`);
                 break;
             }
 
@@ -69,6 +91,21 @@ module.exports = {
                             {
                                 "name": "Welcome Message",
                                 "value": settings.welcomeMessage,
+                                "inline": true
+                            }, 
+                            {
+                                "name": "Leave",
+                                "value": settings.leave,
+                                "inline": true
+                            },
+                            {
+                                "name": "Leave Channel",
+                                "value": settings.leaveChannel,
+                                "inline": true
+                            },
+                            {
+                                "name": "Leave Message",
+                                "value": settings.leaveMessage,
                                 "inline": true
                             }
                         ]

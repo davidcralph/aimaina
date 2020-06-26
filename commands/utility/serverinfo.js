@@ -53,6 +53,15 @@ module.exports = {
                 region = ':earth: Unknown';
         }
 
+        let verificationLevel;
+        switch (msg.guild.verificationLevel) {
+            case 'VERY_HIGH':
+              verificationLevel = 'Highest';
+              break;
+            default:
+                verificationLevel = msg.guild.verificationLevel[0] + msg.guild.verificationLevel.slice(1).toLowerCase(); 
+        }
+
         msg.channel.send({
             "embed": {
                 "author": {
@@ -81,6 +90,15 @@ module.exports = {
                     {
                         "name": "**User Count** (Users, Bots, Total)",
                         "value": msg.guild.members.cache.filter(member => !member.user.bot).size + ', ' + msg.guild.members.cache.filter(member => member.user.bot).size + ', ' +  msg.guild.members.cache.size,
+                        "inline": true
+                    }, {
+                        "name": "Verification Level",
+                        "value": verificationLevel,
+                        "inline": true
+                    },
+                    {
+                        "name": "Owner",
+                        "value": `<@${msg.guild.ownerID}>`,
                         "inline": true
                     }
                 ]

@@ -4,7 +4,7 @@ const fetch = require('node-fetch');
 
 module.exports = {
   'name': 'flip',
-  'category': 'Music',
+  'category': 'Image Generation',
   'description': 'Get lyrics for a song',
   async execute(client, msg, args) {
     let file = await fetch(args[0]);

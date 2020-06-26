@@ -4,8 +4,8 @@ const fetch = require('node-fetch');
 
 module.exports = {
   'name': 'blur',
-  'category': 'Music',
-  'description': 'Get lyrics for a song',
+  'category': 'Image Generation',
+  'description': 'Blur an image',
   async execute(client, msg, args) {
     let file = await fetch(args[0]);
     file = await file.arrayBuffer();
