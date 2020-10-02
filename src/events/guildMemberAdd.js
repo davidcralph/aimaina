@@ -3,6 +3,7 @@
  * @param {import('discord.js').Client} client fuck me
  * @param {import('discord.js').GuildMember} member fuck u
  */
+
 module.exports = (client, member) => {
     const server = client.db.prepare('SELECT welcomerole, welcomemessage, welcomechannel, welcome FROM guilds WHERE id=?;').get(member.guild.id);
     if (server.welcome === 'off') return;

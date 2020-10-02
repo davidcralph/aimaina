@@ -22,7 +22,7 @@ module.exports = {
           icon_url: 'https://cdn.discordapp.com/emojis/564363881942876166.png'
         },
         "title": `${data.data[0].artist} - ${data.data[0].name}`,
-        "color": 2202550,
+        "color": '#209cee',
         "thumbnail": {
           "url": data.data[0].album_art
         },

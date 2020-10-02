@@ -1,27 +1,27 @@
 const { readdir } = require('fs').promises;
-const { Client, Collection } = require('discord.js');
+const { Client, Collection } = require('discord.js-light');
 const sqlite = require('better-sqlite3');
 const { Harusame } = require('harusame');
 
 const client = new Client({
   disableEveryone: true,
   autoReconnect: true,
-  ws: { 
+  ws: {
     intents: [
-      'GUILDS', 
+      'GUILDS',
       'GUILD_MESSAGES'
-    ] 
+    ]
   }
 });
 
 client.config = require('./config.json');
 client.commands = new Collection();
-client.db = sqlite('bot.db');
+client.db = sqlite('../bot.db');
 client.afk = new Collection();
 client.db.pragma('journal_mode = WAL');
-client.listen = new Harusame({ 
-  attempts: 3, 
-  interval: 5000 
+client.listen = new Harusame({
+  attempts: 3,
+  interval: 5000
 });
 
 const doStuff = async () => { // ASYNC!

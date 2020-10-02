@@ -3,7 +3,7 @@ module.exports = {
     'category': 'Music',
     'description': 'Get the currently playing LISTEN.moe song',
     async execute(client, msg, args) {
-        const data = JSON.stringify(listen.song);
+        const data = client.listen.song;
 
         switch (args.slice(0).join(" ")) {
             case 'jpop': {
@@ -26,7 +26,7 @@ module.exports = {
                     icon_url: 'https://avatars3.githubusercontent.com/u/26034028?s=200&v=4'
                 },
                 "title": `${station.songArtist} - ${station.songName}`,
-                "color": 2202550,
+                "color": '#ff015b',
                 "thumbnail": {
                     "url": station.songCover
                 },

@@ -3,6 +3,7 @@ module.exports = {
 	description: 'List all of my commands or info about a specific command.',
 	aliases: ['commands'],
 	usage: '[command name]',
+	category: 'General',
 	cooldown: 5,
 	execute(client, msg, args) {
 		if (!args[0]) {

@@ -72,26 +72,13 @@ module.exports = {
                 "thumbnail": {
                     "url": msg.guild.iconURL()
                 },
-                "fields": [{
-                        "name": "**Owner**",
-                        "value": msg.guild.owner.user.username,
-                        "inline": true
-                    },
+                "fields": [
                     {
                         "name": "**Region**",
                         "value": region,
                         "inline": true
                     },
                     {
-                        "name": "**Created At**",
-                        "value": dayjs(msg.guild.createdAt).format('YYYY[-]MM[-]DD HH[:]mm[:]ss'),
-                        "inline": false
-                    },
-                    {
-                        "name": "**User Count** (Users, Bots, Total)",
-                        "value": msg.guild.members.cache.filter(member => !member.user.bot).size + ', ' + msg.guild.members.cache.filter(member => member.user.bot).size + ', ' +  msg.guild.members.cache.size,
-                        "inline": true
-                    }, {
                         "name": "Verification Level",
                         "value": verificationLevel,
                         "inline": true
@@ -99,6 +86,16 @@ module.exports = {
                     {
                         "name": "Owner",
                         "value": `<@${msg.guild.ownerID}>`,
+                        "inline": true
+                    },
+                    {
+                        "name": "**User Count** (Users, Bots, Total)",
+                        "value": msg.guild.members.cache.filter(member => !member.user.bot).size + ', ' + msg.guild.members.cache.filter(member => member.user.bot).size + ', ' +  msg.guild.members.cache.size,
+                        "inline": true
+                    },
+                    {
+                        "name": "Created At",
+                        "value": dayjs(msg.guild.createdAt).format('YYYY[-]MM[-]DD HH[:]mm[:]ss'),
                         "inline": true
                     }
                 ]

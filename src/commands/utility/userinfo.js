@@ -1,9 +1,3 @@
-/*-------------[ Credits ]----------------*\
-|  Author: David "ohlookitsderpy" Ralph     |
-|  Contributors: Wessel "Wesselgame" Tip   |
-| Description: Get Discord Guild Info!    |
-\*----------------------------------------*/
-
 const dayjs = require('dayjs');
 const fetch = require('node-fetch');
 
@@ -15,7 +9,7 @@ module.exports = {
         let user = msg.mentions.users.first();
         if (!user) user = msg.author;
 
-        const bandata = await fetch(`https://api.ksoft.si/lyrics/search?user=${user.id}&limit=1`, {
+        const bandata = await fetch(`https://api.ksoft.si/bans/check?user=${user.id}`, {
                 method: 'GET',
                 headers: {
                     'Content-Type': 'application/json',
@@ -24,7 +18,7 @@ module.exports = {
             })
             .then(res => res.json());
 
-        const discordbio = await fetch(`https://api.discord.bio/v1/user/details/${user.id}`)
+        const discordbio = await fetch(`https://api.discord.bio/user/details/${user.id}`)
             .then(res => res.json())
             .then(body => body.payload.user.details);
 
@@ -40,24 +34,11 @@ module.exports = {
                 "thumbnail": {
                     "url": user.avatarURL()
                 },
-                "fields": [{
-                        "name": "Biography",
-                        "value": discordbio.description ? discordbio.description : 'Undisclosed',
-                        "inline": false
-                    },
+                "description": discordbio.description ? discordbio.description : 'Undisclosed',
+                "fields": [
                     {
                         "name": "Location",
                         "value": discordbio.location ? discordbio.location : 'Undisclosed',
-                        "inline": true
-                    },
-                    {
-                        "name": "Email",
-                        "value": discordbio.email ? discordbio.email : 'Undisclosed',
-                        "inline": true
-                    },
-                    {
-                        "name": "Gender",
-                        "value": genders[discordbio.gender],
                         "inline": true
                     },
                     {
@@ -66,8 +47,23 @@ module.exports = {
                         "inline": true
                     },
                     {
+                        "name": "Gender",
+                        "value": genders[discordbio.gender],
+                        "inline": true
+                    },
+                    {
+                        "name": "Email",
+                        "value": discordbio.email ? discordbio.email : 'Undisclosed',
+                        "inline": true
+                    },
+                    {
                         "name": "ID",
                         "value": user.id,
+                        "inline": true
+                    },
+                    {
+                        "name": "KSoft Banned",
+                        "value": bandata.is_banned ? 'Yes' : 'No',
                         "inline": true
                     },
                     {
@@ -78,11 +74,6 @@ module.exports = {
                     {
                         "name": "Joined server at",
                         "value": dayjs(user.joinedTimestamp).format('YYYY[-]MM[-]DD HH[:]mm[:]ss'),
-                        "inlue": true
-                    },
-                    {
-                        "name": "KSoft Banned",
-                        "value": bandata.banned ? 'Yes' : 'No',
                         "inline": true
                     }
                 ]

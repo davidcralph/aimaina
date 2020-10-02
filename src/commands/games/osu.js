@@ -3,8 +3,8 @@ const humanNumber = require('human-number');
 
 module.exports = {
     'name': 'osu',
-    'category': 'Fun',
-    'description': 'The magic 8ball',
+    'category': 'Games',
+    'description': 'Get osu profile info',
     async execute(client, msg, args) {
         const zuikaku = new Zuikaku(client.config.tokens.osu);
         const data = await zuikaku.getUser({ u: args[0], m: 0 });
@@ -21,7 +21,7 @@ module.exports = {
                       "name": "Play Count",
                       "value": data[0].playcount,
                       "inline": true
-                  }, 
+                  },
                   {
                       "name": "Level",
                       "value": Number(data[0].level).toFixed(0),
@@ -31,7 +31,7 @@ module.exports = {
                       "name": "Accuracy",
                       "value": Number(data[0].level).toFixed(1) + '%',
                       "inline": true
-                  }, 
+                  },
                   {
                       "name": "Country",
                       "value": data[0].country,
@@ -50,12 +50,12 @@ module.exports = {
                       "name": "Rank S+",
                       "value": Number(data[0].count_rank_ss) + Number(data[0].count_rank_ssh) + Number(data[0].count_rank_s) + Number(data[0].count_rank_sh),
                       "inline": true
-                  }, 
+                  },
                   {
                       "name": "Rank A",
                       "value": data[0].count_rank_a,
                       "inline": true
-                  }, 
+                  },
                   {
                       "name": "Play Count",
                       "value": data[0].playcount,

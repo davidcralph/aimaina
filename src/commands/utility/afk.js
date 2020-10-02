@@ -8,7 +8,7 @@ module.exports = {
                 id: msg.author.id,
                 reason: args.slice(1).join(' ') ? args.slice(1).join(' ') : 'Currently, I am AFK. I will respond as soon as possible!'
             });
-        } 
+        }
 
         if (!client.afk.get(msg.author.id)) {
             client.afk.set(msg.author.id, {

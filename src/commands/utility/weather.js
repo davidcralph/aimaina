@@ -3,9 +3,8 @@ const fetch = require('node-fetch');
 module.exports = {
   'name': 'weather',
   'category': 'Utility',
-  'description': 'What\'s the weather in Slough?',
+  'description': 'Alexa, what\'s the weather in Slough?',
   async execute(client, msg, args) {
-
     const data = await fetch(`https://api.ksoft.si/kumo/weather/currently?q=${args[0]}`, {
         method: 'GET',
         headers: {

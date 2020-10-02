@@ -25,8 +25,8 @@ module.exports = (client, msg) => {
     const cmd = client.commands.filter(x => x.name === name || (x.hasOwnProperty('aliases') ? x.aliases : []).includes(name)).array(); // Aliases
     if (!cmd.length) return;
 
-    const command = cmd[0]; 
-    if (command.ownerOnly && !client.config.owners.includes(msg.author.id)) return; 
+    const command = cmd[0];
+    if (command.ownerOnly && !client.config.owners.includes(msg.author.id)) return;
     if (command.permissions !== undefined && Array.isArray(command.permissions) && msg.guild) { // Permissions stuff
       const doesntHave = command.permissions.some(x => !msg.member.permissions.has(x));
       if (doesntHave) {

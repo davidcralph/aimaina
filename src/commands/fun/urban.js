@@ -24,7 +24,7 @@ module.exports = {
                 "name": "Upvotes",
                 "value": data.thumbs_up,
                 "inline": true
-            }, 
+            },
             {
                 "name": "Downvotes",
                 "value": data.thumbs_down,

@@ -28,7 +28,8 @@ module.exports = {
             }
 
             case 'welcome': {
-                if (!args[1] === 'on' || !args[1] === 'off') return msg.channel.send('Must be "on" or "off"!');
+                let validTypes = ['on', 'off'];
+                if (!validTypes.includes(args[1])) return msg.channel.send('Must be "on" or "off"!');
                 client.db.prepare('UPDATE guilds SET welcome=? WHERE id=?;').run(args[1], msg.guild.id);
                 msg.channel.send(`Welcome stuff is now ${args[1]}`);
                 break;
@@ -50,7 +51,8 @@ module.exports = {
             }
 
             case 'leave': {
-                if (!args[1] === 'on' || !args[1] === 'off') return msg.channel.send('Must be "on" or "off"!');
+                let validTypes = ['on', 'off'];
+                if (!validTypes.includes(args[1])) return msg.channel.send('Must be "on" or "off"!');
                 client.db.prepare('UPDATE guilds SET leave=? WHERE id=?;').run(args[1], msg.guild.id);
                 msg.channel.send(`Leave stuff is now ${args[1]}`);
                 break;
@@ -92,7 +94,7 @@ module.exports = {
                                 "name": "Welcome Message",
                                 "value": settings.welcomeMessage,
                                 "inline": true
-                            }, 
+                            },
                             {
                                 "name": "Leave",
                                 "value": settings.leave,

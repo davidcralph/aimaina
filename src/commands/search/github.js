@@ -25,7 +25,7 @@ module.exports = {
                                 "name": "Description",
                                 "value": res.description,
                                 "inline": false
-                            }, 
+                            },
                             {
                                 "name": "License",
                                 "value": res.license.spdx_id,
@@ -82,7 +82,7 @@ module.exports = {
                                 "name": "Name",
                                 "value": res.name,
                                 "inline": true
-                            }, 
+                            },
                             {
                                 "name": "Location",
                                 "value": res.location ? res.location : 'Not Specified',
@@ -128,7 +128,7 @@ module.exports = {
                 const res = await fetch(`https://api.github.com/orgs/${args[1]}`)
                     .then(res => res.json())
                     .then(body => body);
-                    
+
                 if (res.message === 'Not Found') return msg.channel.send('Not found!');
                 msg.channel.send({
                     "embed": {
@@ -145,7 +145,7 @@ module.exports = {
                                 "name": "Name",
                                 "value": res.name,
                                 "inline": true
-                            }, 
+                            },
                             {
                                 "name": "Location",
                                 "value": res.location ? res.location : 'Not Specified',
