@@ -5,6 +5,8 @@ module.exports = {
   'category': 'Fun',
   'description': 'Comedy',
   async execute(client, msg, args) {
+    if (!msg.channel.nsfw) return msg.channel.send('I\'ve been told this command is NSFW so you need to be 18+ and in an NSFW-marked channel use this. If you are still getting this error in an NSFW channel please contact the support team at contact@derpyenterprises.org. Thank you and have a nice day!');
+
     const data = await fetch(`https://api.urbandictionary.com/v0/define?term=${args[0]}`)
       .then(res => res.json())
       .then(body => body.list[0]);

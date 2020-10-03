@@ -9,6 +9,8 @@ module.exports = {
         let user = msg.mentions.users.first();
         if (!user) user = msg.author;
 
+        if (user.bot) return msg.channel.send('that\'s not a user >:(');
+
         const bandata = await fetch(`https://api.ksoft.si/bans/check?user=${user.id}`, {
                 method: 'GET',
                 headers: {
@@ -23,6 +25,15 @@ module.exports = {
             .then(body => body.payload.user.details);
 
         const genders = ['Male', 'Female', 'Nonbinary', 'Undisclosed']; // https://github.com/Ser-Ames/discord-bio
+
+        const discordrep = await fetch(`https://discordrep.com/api/v3/rep/${user.id}`, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': client.config.tokens.discordrep
+            }
+        })
+        .then(res => res.json());
 
         msg.channel.send({
             "embed": {
@@ -57,26 +68,34 @@ module.exports = {
                         "inline": true
                     },
                     {
-                        "name": "ID",
-                        "value": user.id,
-                        "inline": true
-                    },
-                    {
                         "name": "KSoft Banned",
                         "value": bandata.is_banned ? 'Yes' : 'No',
                         "inline": true
                     },
                     {
-                        "name": "Created Account at",
+                        "name": "Created Account",
                         "value": dayjs(user.createdAt).format('YYYY[-]MM[-]DD HH[:]mm[:]ss'),
                         "inline": true
                     },
                     {
-                        "name": "Joined server at",
+                        "name": "Joined Server ",
                         "value": dayjs(user.joinedTimestamp).format('YYYY[-]MM[-]DD HH[:]mm[:]ss'),
                         "inline": true
+                    },
+                    {
+                        "name": "Upvotes",
+                        "value": discordrep.upvotes,
+                        "inline": true
+                    },
+                    {
+                        "name": "Downvotes",
+                        "value": discordrep.downvotes,
+                        "inline": true
                     }
-                ]
+                ],
+                "footer": {
+                    "text": "ID: " + user.id
+                }
             }
         });
     }

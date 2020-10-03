@@ -16,7 +16,7 @@ module.exports = (client, msg) => {
 
     const prefixMention = new RegExp(`^<@!?${client.user.id}> `);
     const data = client.db.prepare('SELECT prefix FROM guilds where id=?;').get(msg.guild.id);
-    if (!data) setPrefix = client.config.prefix;
+    if (!data || data.prefix === null) setPrefix = client.config.prefix;
     else setPrefix = data.prefix;
     const prefix = msg.content.match(prefixMention) ? msg.content.match(prefixMention)[0] : setPrefix;
     if (msg.content.indexOf(prefix) !== 0) return;
@@ -35,6 +35,8 @@ module.exports = (client, msg) => {
       }
     }
 
-    try { command.execute(client, msg, args);
+    try {
+      client.log.info('attempting to run cmd ' + command.name + ' (ran by ' + msg.author.id + ')');
+      command.execute(client, msg, args);
     } catch (err) { return msg.channel.send("```" + err + "```"); }
 };

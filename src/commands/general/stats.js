@@ -19,9 +19,9 @@ module.exports = {
           },
           "fields": [
               {
-                  "name": "Discord.js Version",
-                  "value": version,
-                  "inline": true
+                "name": "Discord.js Version",
+                "value": version,
+                "inline": true
               },
               {
                 "name": "Node.js Version",
@@ -29,9 +29,19 @@ module.exports = {
                 "inline": true
             },
             {
-                "name": "Uptime",
-                "value": ms(process.uptime() * 1000),
-                "inline": true
+              "name": "Uptime",
+              "value": ms(process.uptime() * 1000),
+              "inline": true
+            },
+            {
+              "name": "Servers",
+              "value": client.guilds.cache.size,
+              "inline": true
+            },
+            {
+              "name": "Users",
+              "value": "no one gives two shits if your bot is in top.gg",
+              "inline": true
             }
           ],
           "footer": {

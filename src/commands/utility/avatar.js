@@ -1,9 +1,3 @@
-/*-------------[ Credits ]----------------*\
-|  Author: David "ohlookitsderpy" Ralph     |
-|  Contributors: Wessel "Wesselgame" Tip   |
-| Description: Get Discord Guild Info!    |
-\*----------------------------------------*/
-
 module.exports = {
     'name': 'avatar',
     'category': 'Utility',

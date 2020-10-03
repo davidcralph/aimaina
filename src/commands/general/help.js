@@ -1,7 +1,7 @@
 module.exports = {
 	name: 'help',
 	description: 'List all of my commands or info about a specific command.',
-	aliases: ['commands'],
+	aliases: ['commands', 'cmds'],
 	usage: '[command name]',
 	category: 'General',
 	cooldown: 5,
@@ -16,7 +16,7 @@ module.exports = {
 			}
 
 			const data = client.db.prepare('SELECT prefix FROM guilds where id=?;').get(msg.guild.id);
-			if (!data) setPrefix = client.config.prefix;
+			if (!data || data.prefix === null) setPrefix = client.config.prefix;
 			else setPrefix = data.prefix;
 
 			const embed = {

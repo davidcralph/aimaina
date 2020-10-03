@@ -2,6 +2,7 @@ const { readdir } = require('fs').promises;
 const { Client, Collection } = require('discord.js-light');
 const sqlite = require('better-sqlite3');
 const { Harusame } = require('harusame');
+const Logger = require('leekslazylogger');
 
 const client = new Client({
   disableEveryone: true,
@@ -23,6 +24,7 @@ client.listen = new Harusame({
   attempts: 3,
   interval: 5000
 });
+client.log = new Logger();
 
 const doStuff = async () => { // ASYNC!
   const events = await readdir('./events/');

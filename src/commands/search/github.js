@@ -7,8 +7,12 @@ module.exports = {
     async execute(client, msg, args) {
         switch (args[0]) {
             case 'repo': {
-                if (!args[2]) return msg.channel.send('You must provide a user/org and the name of the repository!')
-                const res = await fetch(`https://api.github.com/repos/${args[1]}/${args[2]}`)
+                let search = `${args[1]}/${args[2]}`;
+                if (!args[2]) {
+                    if (args[1].includes('/') === false) return msg.channel.send('You must provide a user/org and the name of the repository!');
+                    search = args[1];
+                }
+                const res = await fetch(`https://api.github.com/repos/${search}`)
                     .then(res => res.json())
                     .then(body => body);
 
@@ -20,19 +24,15 @@ module.exports = {
                         },
                         "title": res.owner.login + '/' + res.name,
                         "color": 2202550,
+                        "description": res.description,
                         "fields": [
-                            {
-                                "name": "Description",
-                                "value": res.description,
-                                "inline": false
-                            },
                             {
                                 "name": "License",
                                 "value": res.license.spdx_id,
                                 "inline": true
                             }, {
                                 "name": "Stars",
-                                "value": res.stargazer_count,
+                                "value": res.stargazers_count,
                                 "inline": true
                             }, {
                                 "name": "Forks",
@@ -77,6 +77,7 @@ module.exports = {
                         "thumbnail": {
                             "url": res.avatar_url
                         },
+                        "description": res.bio,
                         "fields": [
                             {
                                 "name": "Name",
@@ -91,11 +92,6 @@ module.exports = {
                                 "name": "Twitter",
                                 "value": res.twitter_username ? res.twitter_username : 'Not Specified',
                                 "inline": true
-                            },
-                            {
-                                "name": "Biography",
-                                "value": res.bio,
-                                "inline": false
                             },
                             {
                                 "name": "Repositories",
@@ -140,6 +136,7 @@ module.exports = {
                         "thumbnail": {
                             "url": res.avatar_url
                         },
+                        "description": res.description,
                         "fields": [
                             {
                                 "name": "Name",
@@ -154,11 +151,6 @@ module.exports = {
                                 "name": "Twitter",
                                 "value": res.twitter_username ? res.twitter_username : 'Not Specified',
                                 "inline": true
-                            },
-                            {
-                                "name": "Description",
-                                "value": res.description,
-                                "inline": false
                             },
                             {
                                 "name": "Repositories",
