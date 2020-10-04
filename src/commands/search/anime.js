@@ -42,17 +42,17 @@ module.exports = {
             },
             {
                 "name": "Episodes",
-                "value": anime[0].episodeCount ? anime[0].episodeCount : '?',
+                "value": anime[0].episodeCount ? anime[0].episodeCount : 'Unknown',
                 "inline": true
             },
             {
                 "name": "Episode Length",
-                "value": anime[0].episodeLength,
+                "value": anime[0].episodeLength ? anime[0].episodeLength : 'Unknown',
                 "inline": true
             },
             {
               "name": "Average User Rating",
-              "value": anime[0].averageRating + '%',
+              "value": anime[0].averageRating ? anime[0].averageRating + '%' : 'None',
               "inline": true
             },
             {

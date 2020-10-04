@@ -16,6 +16,7 @@ module.exports = {
 
         const props = require(`../${categoryName}/${commandName}.js`);
         client.commands.set(commandName, props);
+        client.log.warn(`Reloaded command ${commandName} (${categoryName})`);
         msg.channel.send(`Managed to (re)load command **${commandName}** from category **${categoryName}**`);
     }
 };

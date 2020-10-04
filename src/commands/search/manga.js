@@ -32,7 +32,7 @@ module.exports = {
             },
             {
                 "name": "Age Rating",
-                "value": manga[0].ageRating ? manga[0].ageRating : '?',
+                "value": manga[0].ageRating ? manga[0].ageRating : 'Unknown',
                 "inline": true
             },
             {
@@ -42,17 +42,17 @@ module.exports = {
             },
             {
                 "name": "Chapter Count",
-                "value": manga[0].chapterCount ? manga[0].chapterCount : '?',
+                "value": manga[0].chapterCount ? manga[0].chapterCount : 'Unknown',
                 "inline": true
             },
             {
                 "name": "Volume Count",
-                "value": manga[0].volumeCount ? manga[0].volumeCount : '?',
+                "value": manga[0].volumeCount ? manga[0].volumeCount : 'Unknown',
                 "inline": true
             },
             {
               "name": "Average User Rating",
-              "value": manga[0].averageRating + '%',
+              "value": anime[0].averageRating ? anime[0].averageRating + '%' : 'None',
               "inline": true
             }
           ],

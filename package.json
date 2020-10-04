@@ -9,6 +9,7 @@
         "harusame": "1.0.1",
         "human-number": "^1.0.5",
         "kitsu.js": "2.0.0",
+        "leekslazylogger": "^2.0.3",
         "node-fetch": "2.6.0",
         "pretty-ms": "6.0.1",
         "zuikaku": "^1.2.1"

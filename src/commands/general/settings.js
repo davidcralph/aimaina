@@ -10,12 +10,14 @@ module.exports = {
                 let channel = args[1];
                 channel = channel.replace('<#', '');
                 channel = channel.replace('>', '');
+                if (!channel) return msg.channel.send('Please mention a channel!');
                 client.db.prepare('UPDATE guilds SET welcomeChannel=? WHERE id=?;').run(channel, msg.guild.id);
                 msg.channel.send(`Welcome channel is now at ${args[1]}`);
                 break;
             }
 
             case 'welcomerole': {
+                if (!args[1])
                 client.db.prepare('UPDATE guilds SET welcomeRole=? WHERE id=?;').run(args[1], msg.guild.id);
                 msg.channel.send(`Welcome role is now <@&${args[1]}>`);
                 break;
@@ -29,7 +31,40 @@ module.exports = {
 
             case 'welcome': {
                 let validTypes = ['on', 'off'];
-                if (!validTypes.includes(args[1])) return msg.channel.send('Must be "on" or "off"!');
+                if (!validTypes.includes(args[1])) {
+                    const settings = client.db.prepare('SELECT welcome, welcomeChannel, welcomeRole, welcomeMessage FROM guilds WHERE id=?;').get(msg.guild.id);
+                    return msg.channel.send({
+                        "embed": {
+                            "title": 'Server Settings',
+                            "color": 2202550,
+                            "description": "To set something, run ``<prefix> welcomechannel #general`` etc",
+                            "fields": [{
+                                    "name": "Enabled",
+                                    "value": settings.welcome ? 'Yes' : 'No',
+                                    "inline": true
+                                },
+                                {
+                                    "name": "Welcome Channel",
+                                    "value": settings.welcomeChannel ? settings.welcomeChannel : 'None set',
+                                    "inline": true
+                                },
+                                {
+                                    "name": "Welcome Role",
+                                    "value": settings.welcomeRole ? settings.welcomeRole : 'None set',
+                                    "inline": true
+                                },
+                                {
+                                    "name": "Welcome Message",
+                                    "value": settings.welcomeMessage ? settings.welcomeMessage : 'None set',
+                                    "inline": true
+                                }
+                            ],
+                            "footer": {
+                                "text": "For assistance, ping @ohlookitsderpy"
+                            }
+                        }
+                    });
+                }
                 client.db.prepare('UPDATE guilds SET welcome=? WHERE id=?;').run(args[1], msg.guild.id);
                 msg.channel.send(`Welcome stuff is now ${args[1]}`);
                 break;
@@ -52,7 +87,35 @@ module.exports = {
 
             case 'leave': {
                 let validTypes = ['on', 'off'];
-                if (!validTypes.includes(args[1])) return msg.channel.send('Must be "on" or "off"!');
+                if (!validTypes.includes(args[1])) {
+                    const settings = client.db.prepare('SELECT leave, leaveChannel, leaveMessage FROM guilds WHERE id=?;').get(msg.guild.id);
+                    return msg.channel.send({
+                        "embed": {
+                            "title": 'Server Settings',
+                            "color": 2202550,
+                            "description": "To set something, run ``<prefix> welcomechannel #general`` etc",
+                            "fields": [{
+                                    "name": "Enabled",
+                                    "value": settings.leave ? 'Yes' : 'No',
+                                    "inline": true
+                                },
+                                {
+                                    "name": "Leave Channel",
+                                    "value": settings.leaveChannel ? settings.leaveChannel : 'None set',
+                                    "inline": true
+                                },
+                                {
+                                    "name": "Leave Message",
+                                    "value": settings.leaveMessage ? settings.leaveMessage : 'None set',
+                                    "inline": true
+                                }
+                            ],
+                            "footer": {
+                                "text": "For assistance, ping @ohlookitsderpy"
+                            }
+                        }
+                    });
+                }
                 client.db.prepare('UPDATE guilds SET leave=? WHERE id=?;').run(args[1], msg.guild.id);
                 msg.channel.send(`Leave stuff is now ${args[1]}`);
                 break;
@@ -65,52 +128,31 @@ module.exports = {
             }
 
             default: {
-                const settings = client.db.prepare('SELECT * FROM guilds WHERE id=?;').get(msg.guild.id);
+                const settings = client.db.prepare('SELECT prefix, welcome, leave FROM guilds WHERE id=?;').get(msg.guild.id);
                 msg.channel.send({
                     "embed": {
                         "title": 'Server Settings',
                         "color": 2202550,
+                        "description": "To set something, run ``<prefix> welcomechannel #general`` etc",
                         "fields": [{
                                 "name": "Prefix",
-                                "value": settings.prefix,
+                                "value": settings.prefix ? settings.prefix : 'ai',
                                 "inline": true
                             },
                             {
                                 "name": "Welcome",
-                                "value": settings.welcome,
-                                "inline": true
-                            },
-                            {
-                                "name": "Welcome Channel",
-                                "value": settings.welcomeChannel,
-                                "inline": true
-                            },
-                            {
-                                "name": "Welcome Role",
-                                "value": settings.welcomeRole,
-                                "inline": true
-                            },
-                            {
-                                "name": "Welcome Message",
-                                "value": settings.welcomeMessage,
+                                "value": settings.welcome ? settings.welcome : 'None set :(',
                                 "inline": true
                             },
                             {
                                 "name": "Leave",
-                                "value": settings.leave,
-                                "inline": true
-                            },
-                            {
-                                "name": "Leave Channel",
-                                "value": settings.leaveChannel,
-                                "inline": true
-                            },
-                            {
-                                "name": "Leave Message",
-                                "value": settings.leaveMessage,
+                                "value": settings.leave ? settings.leave : 'none xd',
                                 "inline": true
                             }
-                        ]
+                        ],
+                        "footer": {
+                            "text": "For assistance, ping @ohlookitsderpy"
+                        }
                     }
                 });
             }

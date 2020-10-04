@@ -107,7 +107,7 @@ module.exports = {
                                 "inline": true
                             }, {
                                 "name": "Website",
-                                "value": res.blog ? res.blog : 'Not Specified',
+                                "value": res.blog ? `[Link](${res.blog})`: 'Not Specified',
                                 "inline": true
                             }, {
                                 "name": "Company",
@@ -158,7 +158,7 @@ module.exports = {
                                 "inline": true
                             }, {
                                 "name": "Website",
-                                "value": res.blog ? res.blog : 'Not Specified',
+                                "value": res.blog ? `[Link](${res.blog})`: 'Not Specified',
                                 "inline": true
                             }
                         ]

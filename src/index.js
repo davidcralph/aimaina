@@ -10,9 +10,11 @@ const client = new Client({
   ws: {
     intents: [
       'GUILDS',
-      'GUILD_MESSAGES'
+      'GUILD_MESSAGES',
+      'GUILD_VOICE_STATES'
     ]
-  }
+  },
+  cacheChannels: true
 });
 
 client.config = require('./config.json');
