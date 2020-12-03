@@ -1,9 +1,3 @@
-/*-------------[ Credits ]----------------*\
-|  Author: David "ohlookitsderpy" Ralph     |
-|  Contributors: Wessel "Wesselgame" Tip   |
-| Description: Get Discord Guild Info!    |
-\*----------------------------------------*/
-
 const dayjs = require('dayjs');
 
 module.exports = {
@@ -11,55 +5,27 @@ module.exports = {
     'category': 'Utility',
     'description': 'Get information about the server you are in',
     async execute(client, msg, args) {
-        let region;
+        let region, verificationLevel;
+
         switch (msg.guild.region) {
-            case 'europe':
-                region = ':flag_eu: Europe';
-                break;
-            case 'russia':
-                region = ':flag_ru: Russia';
-                break;
-            case 'hongkong':
-                region = ':flag_hk: Hong Kong';
-                break;
-            case 'india':
-                region = ':flag_in: India';
-                break;
-            case 'japan':
-                region = ':flag_jp: Japan';
-                break;
-            case 'us-central':
-                region = ':flag_us: US Central';
-                break;
-            case 'us-east':
-                region = ':flag_us: US East';
-                break;
-            case 'us-west':
-                region = ':flag_us: US West';
-                break;
-            case 'us-south':
-                region = ':flag_us: US South';
-                break;
-            case 'singapore':
-                region = ':flag_si: Singapore';
-                break;
-            case 'southafrica':
-                region = ':flag_sa: South Africa';
-                break;
-            case 'sydney':
-                region = ':flag_au: Sydney, Australia';
-                break;
-            default:
-                region = ':earth: Unknown';
+            case 'europe': region = ':flag_eu: Europe'; break;
+            case 'russia': region = ':flag_ru: Russia'; break;
+            case 'hongkong': region = ':flag_hk: Hong Kong'; break;
+            case 'india': region = ':flag_in: India'; break;
+            case 'japan': region = ':flag_jp: Japan'; break;
+            case 'us-central': region = ':flag_us: US Central'; break;
+            case 'us-east': region = ':flag_us: US East'; break;
+            case 'us-west': region = ':flag_us: US West'; break;
+            case 'us-south': region = ':flag_us: US South'; break;
+            case 'singapore': region = ':flag_si: Singapore'; break;
+            case 'southafrica': region = ':flag_sa: South Africa'; break;
+            case 'sydney': region = ':flag_au: Sydney, Australia'; break;
+            default: region = ':earth: Unknown';
         }
 
-        let verificationLevel;
         switch (msg.guild.verificationLevel) {
-            case 'VERY_HIGH':
-              verificationLevel = 'Highest';
-              break;
-            default:
-                verificationLevel = msg.guild.verificationLevel[0] + msg.guild.verificationLevel.slice(1).toLowerCase(); 
+            case 'VERY_HIGH': verificationLevel = 'Highest'; break;
+            default: verificationLevel = msg.guild.verificationLevel[0] + msg.guild.verificationLevel.slice(1).toLowerCase();
         }
 
         msg.channel.send({

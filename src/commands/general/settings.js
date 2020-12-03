@@ -45,17 +45,17 @@ module.exports = {
                                 },
                                 {
                                     "name": "Welcome Channel",
-                                    "value": settings.welcomeChannel ? settings.welcomeChannel : 'None set',
+                                    "value": settings.welcomeChannel || 'None set',
                                     "inline": true
                                 },
                                 {
                                     "name": "Welcome Role",
-                                    "value": settings.welcomeRole ? settings.welcomeRole : 'None set',
+                                    "value": settings.welcomeRole || 'None set',
                                     "inline": true
                                 },
                                 {
                                     "name": "Welcome Message",
-                                    "value": settings.welcomeMessage ? settings.welcomeMessage : 'None set',
+                                    "value": settings.welcomeMessage || 'None set',
                                     "inline": true
                                 }
                             ],
@@ -101,12 +101,12 @@ module.exports = {
                                 },
                                 {
                                     "name": "Leave Channel",
-                                    "value": settings.leaveChannel ? settings.leaveChannel : 'None set',
+                                    "value": settings.leaveChannel || 'None set',
                                     "inline": true
                                 },
                                 {
                                     "name": "Leave Message",
-                                    "value": settings.leaveMessage ? settings.leaveMessage : 'None set',
+                                    "value": settings.leaveMessage || 'None set',
                                     "inline": true
                                 }
                             ],
@@ -136,17 +136,17 @@ module.exports = {
                         "description": "To set something, run ``<prefix> welcomechannel #general`` etc",
                         "fields": [{
                                 "name": "Prefix",
-                                "value": settings.prefix ? settings.prefix : 'ai',
+                                "value": settings.prefix || 'ai',
                                 "inline": true
                             },
                             {
                                 "name": "Welcome",
-                                "value": settings.welcome ? settings.welcome : 'None set :(',
+                                "value": settings.welcome || 'None Set',
                                 "inline": true
                             },
                             {
                                 "name": "Leave",
-                                "value": settings.leave ? settings.leave : 'none xd',
+                                "value": settings.leave || 'None Set',
                                 "inline": true
                             }
                         ],

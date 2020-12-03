@@ -8,14 +8,18 @@ module.exports = {
     async execute(client, msg, args) {
         const zuikaku = new Zuikaku(client.config.tokens.osu);
         const data = await zuikaku.getUser({ u: args[0], m: 0 });
+        console.log(data);
         msg.channel.send({
             "embed": {
               "author": {
                   "name": "osu"
               },
               "title": data[0].username,
-              "color": 2202550,
-              "description": data[0].definition,
+              "color": 'ff66ab',
+              "description": 'User Joined: ~~a long time ago~~ jk ' + data[0].join_date,
+              "thumbnail": {
+                  "url": "https://a.ppy.sh/" + data[0].user_id
+              },
               "fields": [
                   {
                       "name": "Play Count",

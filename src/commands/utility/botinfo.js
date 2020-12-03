@@ -6,7 +6,7 @@ module.exports = {
     'category': 'Utility',
     'description': 'Get information about bot from Discord Boats aka Discord Botums owned by Agenic',
     async execute(client, msg, args) {
-        let user = msg.mentions.users.first();
+        const user = msg.mentions.users.first();
         if (!user) return msg.channel.send('pls mention botum');
         if (!user.bot) return msg.channel.send('that\'s not a bot >:(');
 

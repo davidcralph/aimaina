@@ -19,17 +19,19 @@ const client = new Client({
 
 client.config = require('./config.json');
 client.commands = new Collection();
+client.log = new Logger();
+
 client.db = sqlite('../bot.db');
-client.afk = new Collection();
 client.db.pragma('journal_mode = WAL');
+
+client.afk = new Collection();
 client.listen = new Harusame({
   attempts: 3,
   interval: 5000
 });
-client.log = new Logger();
 
-const doStuff = async () => { // ASYNC!
-  const events = await readdir('./events/');
+const init = async () => { // ASYNC!
+  const events = await readdir('./events');
   events.forEach(file => {
     const event = require(`./events/${file}`);
     client.on(file.split('.')[0], event.bind(null, client));
@@ -42,6 +44,6 @@ const doStuff = async () => { // ASYNC!
   });
 }
 
-doStuff();
+init();
 
 client.login(client.config.tokens.discord);

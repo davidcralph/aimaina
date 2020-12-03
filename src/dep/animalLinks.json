@@ -1,0 +1,54 @@
+[
+    {
+        "name": "alpaca",
+        "url": "https://apis.duncte123.me/animal/alpaca"
+    },
+    {
+        "name": "bird",
+        "url": "https://apis.duncte123.me/animal/bird"
+    },
+    {
+        "name": "camel",
+        "url": "https://apis.duncte123.me/animal/camel"
+    },
+    {
+        "name": "cat",
+        "url": "https://aws.random.cat/meow"
+    },
+    {
+        "name": "dog",
+        "url": "https://dog.ceo/api/breeds/image/random",
+        "file": "message"
+    },
+    {
+        "name": "duck",
+        "url": "https://random-d.uk/api/v1/random",
+        "file": "url"
+    },
+    {
+        "name": "fox",
+        "url": "https://randomfox.ca/floof",
+        "file": "image"
+    },
+    {
+        "name": "lizard",
+        "url": "https://nekos.life/api/lizard",
+        "file": "url"
+    },
+    {
+        "name": "llama",
+        "url": "https://apis.duncte123.me/animal/llama"
+    },
+    {
+        "name": "panda",
+        "url": "https://apis.duncte123.me/animal/panda"
+    },
+    {
+        "name": "seal",
+        "url": "https://apis.duncte123.me/animal/seal"
+    },
+    {
+        "name": "wolf",
+        "url": "https://apis.duncte123.me/animal/wolf"
+    }
+]
