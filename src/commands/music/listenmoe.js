@@ -9,17 +9,9 @@ module.exports = {
                 const data = client.listen.song;
 
                 switch (args.slice(1).join(" ")) {
-                    case 'jpop': {
-                        station = data.JPOP;
-                        break;
-                    }
-                    case 'kpop': {
-                        station = data.KPOP;
-                        break;
-                    }
-                    default: {
-                        station = data.JPOP;
-                    }
+                    case 'jpop': station = data.JPOP; break;
+                    case 'kpop': station = data.KPOP; break;
+                    default: station = data.JPOP;
                 }
 
                 msg.channel.send({
@@ -69,9 +61,7 @@ module.exports = {
                 break;
             }
 
-            default: {
-                msg.channel.send('Available subcommands: ``np``, ``play``, ``stop``');
-            }
+            default: msg.channel.send('Available subcommands: ``np``, ``play``, ``stop``');
         }
     }
 }

@@ -30,7 +30,7 @@ client.listen = new Harusame({
   interval: 5000
 });
 
-const init = async () => { // ASYNC!
+const init = async () => {
   const events = await readdir('./events');
   events.forEach(file => {
     const event = require(`./events/${file}`);

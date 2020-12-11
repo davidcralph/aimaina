@@ -32,7 +32,7 @@ module.exports = {
                 "title": stuff.name + "'s avatar",
                 "color": 2202550,
                 "image": {
-                    "url": stuff.avatarURL + `?size=${sizeArgs}`
+                    "url": stuff.avatarURL + `?size=${size}`
                 }
             }
         });

@@ -1,4 +1,4 @@
-const { version } = require('discord.js');
+const { version } = require('discord.js-light');
 const ms = require('pretty-ms');
 
 module.exports = {

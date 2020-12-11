@@ -17,14 +17,14 @@ module.exports = {
             client.commands.delete(commandName);
         } catch (e) {
             client.log.warn(`Failed to unload command ${commandName}, likely doesn't exist`);
-            if (unload === 'unload') return msg.channel.send(`Failed to unload command **${commandName}`);
+            if (unload === 'unload') return msg.channel.send(`Failed to unload command **${commandName}**`);
         }
 
         try {
             client.commands.set(commandName, require(`../${categoryName}/${commandName}.js`));
         } catch (e) {
             client.log.error(`Failed to load command ${commandName}`)
-            return msg.channel.send(`Failed to reload command ${commandName}` + '```js\n' + e + '```');
+            return msg.channel.send(`Failed to reload command **${commandName}**` + '```js\n' + e + '```');
         }
         client.log.warn(`Reloaded command ${commandName} (${categoryName})`);
         msg.channel.send(`Managed to (re)load command **${commandName}** from category **${categoryName}**`);
