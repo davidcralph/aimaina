@@ -4,7 +4,7 @@ const allowed = require('../../dep/animalLinks.json');
 module.exports = {
   'name': 'animal',
   'category': 'Image',
-  'description': 'Gets VOCALOID image',
+  'description': 'Gets animal image',
   async execute(client, msg, args) {
     if (!allowed.includes(args[0])) return msg.channel.send(`Must be one of the following: ${JSON.stringify(allowed)}.`);
     const type = allowed[args[0]];

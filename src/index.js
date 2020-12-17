@@ -2,6 +2,7 @@ const { readdir } = require('fs').promises;
 const { Client, Collection } = require('discord.js-light');
 const sqlite = require('better-sqlite3');
 const { Harusame } = require('harusame');
+const { EconomyManager } = require("quick.eco");
 const Logger = require('leekslazylogger');
 
 const client = new Client({
@@ -23,6 +24,9 @@ client.log = new Logger();
 
 client.db = sqlite('../bot.db');
 client.db.pragma('journal_mode = WAL');
+client.eco = new EconomyManager({
+  adapter: 'sqlite'
+});
 
 client.afk = new Collection();
 client.listen = new Harusame({

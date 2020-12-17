@@ -1,6 +1,7 @@
 {
     "dependencies": {
         "@discordjs/opus": "0.1.0",
+        "@quick.eco/sqlite": "^1.0.4",
         "better-sqlite3": "5.4.3",
         "dayjs": "1.8.24",
         "discord.js-light": "^3.2.11",
@@ -8,7 +9,8 @@
         "kitsu.js": "2.0.0",
         "leekslazylogger": "^2.0.3",
         "node-fetch": "2.6.0",
-        "pretty-ms": "6.0.1"
+        "pretty-ms": "6.0.1",
+        "quick.eco": "^6.0.0"
     },
     "optionalDependencies": {
         "bufferutil": "4.0.1",
